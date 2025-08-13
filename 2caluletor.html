@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <title >2calculator</title>
+        <style>
+ body {
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background-image: url('./from-backgrund.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            
+        }
+
+        .calculator {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 10px;
+            background-image: url(./1000326605.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+          
+           
+        }
+
+        #display {
+            width: 90%;
+            height: 50px;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 15px;
+            padding: 6px;
+            border-radius: 7px;
+            border: 1px solid #ccc;
+            background-image: url("./from-backgrund.jpg");
+            color: white;
+        }
+
+        .buttons button {
+            width: 60px;
+            height: 60px;
+            margin: 7px;
+            font-size: 22px;
+            border: none;
+            border-radius: 10px;
+            background-color: khaki;
+            cursor: pointer;
+            transition: 0.5s;
+            background-image: url(./pppp.jpg);
+            color: wheat;
+        }
+
+        .buttons button:hover {
+            background-color: rgb(22, 129, 129);
+            border-radius: 50%;
+        }
+
+        .buttons .equal {
+            background-color: mediumaquamarine;
+            color: white;
+        }
+
+        .buttons .equal:hover {
+            background-color: #45a049;
+        }
+
+        .buttons .clear {
+            background-color: pink;
+
+
+        }
+
+        .buttons .clear:hover {
+            background-color: thistle;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+
+
+<body>
+        <div class="calculator">
+            <input type="text" id="display">
+                <div class="buttons">
+                        <button onclick="deleteLast()">←</button>
+                        <button onclick="clearDisplay()" class="clear" style="width: 210px;">AC</button><br>
+                        <button onclick="appendValue('7')">7</button>
+                        <button onclick="appendValue('8')">8</button>
+                        <button onclick="appendValue('9')">9</button>
+                        <button onclick="appendValue('/')">÷</button><br>
+
+                        <button onclick="appendValue('4')">4</button>
+                        <button onclick="appendValue('5')">5</button>
+                        <button onclick="appendValue('6')">6</button>
+                        <button onclick="appendValue('*')">×</button><br>
+
+                        <button onclick="appendValue('1')">1</button>
+                        <button onclick="appendValue('2')">2</button>
+                        <button onclick="appendValue('3')">3</button>
+                        <button onclick="appendValue('-')">−</button><br>
+
+                        <button onclick="appendValue('0')">0</button>
+                        <button onclick="appendValue('.')">.</button>
+                        <button onclick="calculate()"  class="equal">=</button>
+                        <button onclick="appendValue('+')">+</button><br>
+                </div>
+        </div>
+
+         <script>
+                    const display = document.getElementById("display");
+
+                    function appendValue(value) {
+                        display.value += value;
+                    }
+
+                   
+                    function calculate(){
+                        try {
+                            display.value = eval(display.value);
+                        } catch  {
+                            display.value = "Erorr";
+                        }
+                    }
+
+                    function deleteLast() {
+                        display.value = display.value.slice(0 ,-1);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+                    }
+
+                     function clearDisplay() {
+                        display.value = "";
+                    }
+
+            </script>
+    </body>
+</html>
